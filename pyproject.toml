@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo"
+version = "1.0.0"
+description = "ECHO: generative transformer operators for PDEs on grids, meshes and point clouds (forecasting, inverse problems, interpolation, generation)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+  {name = "Lise Le Boudec", email = "lise.leboudec@isir.upmc.fr"},
+  {name = "Armand Kassaï Koupaï", email = "kassai@isir.upmc.fr"},
+]
+keywords = ["pde", "flow matching", "neural operators", "autoencoder", "point clouds", "pytorch"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "torch>=2.3",
+  "einops",
+  "h5py",
+  "numpy",
+  "hydra-core>=1.3",
+  "omegaconf>=2.3",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb"]
+dev = ["pytest", "pyyaml", "ruff"]
+
+[project.scripts]
+echo-train-encoder = "echo.train_encoder:main"
+echo-train = "echo.train_echo:main"
+echo-evaluate = "echo.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+echo = ["configs/**/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Sparse CSR tensor support is in beta"]
+
+[tool.ruff]
+line-length = 130
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731", "B905"]

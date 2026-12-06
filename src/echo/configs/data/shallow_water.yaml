@@ -1,0 +1,15 @@
+# Shallow water on the sphere (DINo, https://arxiv.org/abs/2209.14855): 128 x 256 lat-lon grid, height and
+# vorticity, 160 hourly frames, 16 train / 2 test trajectories (no validation split: use last.pt).
+# Convert first: python scripts/convert_shallow_water.py. Train with encoder=shallow_water.
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: shallow_water
+sphere: true              # grid axes are (longitude, colatitude); coords are xyz on the unit sphere
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+space_stride: 1           # keep every n-th grid point
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: []                # no scalar parameters
+log_params: []
+max_trajectories: null    # per file (null = all), handy for quick tests

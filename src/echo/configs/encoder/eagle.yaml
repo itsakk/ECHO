@@ -1,0 +1,12 @@
+# Irregular encoder for EAGLE: scene [-2.5, 2.5] x [-1.7, 1.5] with walls and a moving drone, 128 x 80 grid.
+#   echo-train-encoder data=eagle encoder=eagle
+defaults:
+  - irregular
+  - _self_
+
+grid:
+  size: [128, 80]
+  coord_min: [-2.5, -1.7]
+  coord_max: [2.5, 1.5]
+compressor:
+  pad_mode: constant

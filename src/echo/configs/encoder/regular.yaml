@@ -1,0 +1,15 @@
+# Fields on a regular grid. channels / image_size are read from the data when left null.
+type: regular
+compressor:
+  channels: null
+  image_size: null
+  token_dim: 32
+  init_dim: 32
+  max_dim: 256
+  layers: [compress_space, residual, compress_space, residual, compress_space, residual,
+           compress_space, residual, compress_time]   # 16x space, 2x time compression
+  input_conv_kernel_size: 3
+  output_conv_kernel_size: 3
+  residual_conv_kernel_size: 3
+  num_groups: 16
+  pad_mode: circular        # "constant" for non-periodic domains

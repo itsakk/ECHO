@@ -1,0 +1,12 @@
+# The Well: MHD_64, 64 x 64 x 64, 7 channels, 100 frames, periodic (3D: encoder=regular3d encoder.compressor.pad_mode=circular)
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: MHD_64
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+space_stride: 1           # keep every n-th grid point
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: [Ma, Ms]          # scalar parameters used as conditioning (null = none)
+log_params: [Ms]          # 0.5 .. 7
+max_trajectories: null    # per file (null = all), handy for quick tests

@@ -1,0 +1,12 @@
+# The Well: turbulence_gravity_cooling, 64 x 64 x 64, 6 channels, 50 frames (3D: encoder=regular3d)
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: turbulence_gravity_cooling
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+space_stride: 1           # keep every n-th grid point
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: [rho0, Z, T0]     # scalar parameters used as conditioning (null = none)
+log_params: [rho0, T0]    # span two decades (Z takes the value 0)
+max_trajectories: null    # per file (null = all), handy for quick tests

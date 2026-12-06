@@ -1,0 +1,53 @@
+# Stage 1: train the autoencoder.
+#   echo-train-encoder data=active_matter encoder=regular
+defaults:
+  - _self_
+  - data: active_matter
+  - encoder: regular
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+seed: 0
+out_dir: ${oc.env:ECHO_RUNS,runs}   # run written to <out_dir>/autoencoder/<dataset>/<run_name>/
+run_name: null                      # default: $SLURM_JOB_ID, else a timestamp
+init_from: null                     # fine-tune an existing autoencoder checkpoint instead of starting from scratch
+val_batches: 50                     # validation batches per evaluation (null = whole split)
+
+subsample:                          # irregular meshes only: fraction of points fed to the encoder / scored, drawn
+                                    # log-uniformly in [lo, hi]; e.g. in_ratio=[0.01,1] for a model that works at any density
+  in_ratio: [1.0, 1.0]
+  out_ratio: [1.0, 1.0]
+
+loader:
+  batch_size: 16
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+
+train:
+  epochs: 100
+  lr: 5e-4
+  lr_min: 1e-7
+  weight_decay: 1e-3
+  betas: [0.9, 0.95]                # beta2 = 0.999 can diverge: its slow second moment lags sudden gradient growth
+  warmup_steps: 3000
+  clip_grad: 1.0
+  ema: false
+  ema_decay: 0.999
+  amp: true                         # bf16 autocast on GPU
+  compile: true                     # torch.compile the compressor (~2x faster, -40 % memory; 1-2 min to compile)
+  eval_every: 5                     # epochs
+  time_limit_h: null                # stop cleanly (and save last.pt) after this many hours
+  resume: null                      # path to a last.pt to continue an interrupted run
+
+wandb:
+  enabled: false
+  project: echo
+  entity: null
+  mode: online                      # use "offline" on clusters without internet
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

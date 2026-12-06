@@ -1,0 +1,12 @@
+# Irregular encoder for MeshGraphNets cylinder_flow: channel [0, 1.6] x [0, 0.41] with walls, 128 x 32 grid.
+#   echo-train-encoder data=cylinder_flow encoder=cylinder_flow
+defaults:
+  - irregular
+  - _self_
+
+grid:
+  size: [128, 32]
+  coord_min: [0.0, 0.0]
+  coord_max: [1.6, 0.41]
+compressor:
+  pad_mode: constant

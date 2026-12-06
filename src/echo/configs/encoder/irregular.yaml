@@ -1,0 +1,24 @@
+# Fields on arbitrary points (meshes, sensors, point clouds): ContConv layers move them onto an internal
+# regular grid, which is then compressed like a regular field.
+type: irregular
+grid:
+  size: [192, 192]          # internal grid, (H, W) or (X, Y, Z); grid axis a holds coordinate a
+  hidden_dim: 16
+  channels: null            # read from the data
+  grid_type: euclidean      # euclidean | spherical (xyz points on the unit sphere, lat-lon grid)
+  coord_min: null           # domain bounds, scalar or per axis; null = bounding box of the data
+  coord_max: null           #   (must be set for periodic domains: the period is coord_max - coord_min)
+  periodic: false           # bool, or one bool per axis
+  stencil: 4                # grid nodes per axis around each point (radius 2 cells); raise it for sparse meshes
+  levels: 3                 # push-pull: fill poorly sampled nodes from coarser grids (0 = off)
+  checkpoint: true          # recompute the kernels in backward: training memory O(points), slightly slower
+  rff_std: 1.0              # scale of the random Fourier features, per grid cell
+  dropout: 0.0
+  point_features: null      # static per-point features after the coordinates (null: read from the data)
+compressor:
+  token_dim: 32
+  init_dim: 64
+  max_dim: 512
+  layers: [compress_space, residual, compress_space, residual, compress_space, residual, compress_time]
+  num_groups: 8
+  pad_mode: circular        # "constant" for non-periodic domains

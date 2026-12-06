@@ -1,0 +1,12 @@
+# The Well: active_matter, 256 x 256, 11 channels, 81 frames, periodic
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: active_matter
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+space_stride: 1           # keep every n-th grid point
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: [alpha, zeta]     # scalar parameters used as conditioning (null = none)
+log_params: []            # parameters conditioned on their log10
+max_trajectories: null    # per file (null = all), handy for quick tests

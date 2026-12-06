@@ -1,0 +1,62 @@
+# Stage 2: train ECHO in the latent space of a frozen autoencoder.
+#   echo-train data=active_matter autoencoder=runs/autoencoder/active_matter/<run>/best.pt
+defaults:
+  - _self_
+  - data: active_matter
+  - model: echo
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+seed: 0
+out_dir: ${oc.env:ECHO_RUNS,runs}   # run written to <out_dir>/echo/<dataset>/<run_name>/
+run_name: null
+autoencoder: ???                    # stage-1 checkpoint (required)
+
+# training masks, one task drawn per sample: forecast | backward | interpolation | generation | random
+tasks: [forecast, backward, interpolation, generation, random]
+context_frames: 3                   # forecast / backward: known latent frames; forecast sees f * (n - 1) + 1 physical frames
+                                    # (f = time compression: 5 frames for n = 3, f = 2); echo-evaluate --known-frames sets frames
+interpolation_step: 3               # interpolation: every n-th latent frame and the last one are known
+mask_ratio: 0.9                     # random: probability that a frame is generated
+param_dropout: 0.1                  # fraction of samples trained without parameters (if data.params is set)
+loss: rel_l2                        # rel_l2 | mse, on the flow-matching velocity
+cache_latents: true                 # encode the training set once (only when tasks are forecast / generation)
+val_batches: 20                     # validation scores forecast, backward and interpolation (those in tasks)
+
+sampling:
+  steps: 10
+  method: midpoint                  # midpoint | euler
+
+loader:
+  batch_size: 32
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+
+train:
+  epochs: 300
+  lr: 1e-3
+  lr_min: 1e-7
+  weight_decay: 1e-3
+  betas: [0.9, 0.95]
+  warmup_steps: 1000
+  clip_grad: 1.0
+  ema: true
+  ema_decay: 0.999
+  amp: true
+  compile: true                     # torch.compile the transformer: ~2x faster training and sampling, -40 % memory
+  eval_every: 10
+  time_limit_h: null                # stop cleanly (and save last.pt) after this many hours
+  resume: null
+
+wandb:
+  enabled: false
+  project: echo
+  entity: null
+  mode: online
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

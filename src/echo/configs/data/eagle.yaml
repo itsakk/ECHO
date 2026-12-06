@@ -1,0 +1,19 @@
+# EAGLE (https://arxiv.org/abs/2302.10803): 2D airflow from a moving drone, 1183 simulations of 990 frames on
+# meshes of ~3.5k nodes, velocity (VX, VY) and pressure (PS, PG). Read in place from the downloaded dataset
+# (<name>/splits/*.txt and <name>/{Cre,Spl,Tri}/.../sim.npz); stats: scripts/mesh_stats.py. Train with encoder=eagle.
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: eagle
+format: mesh
+layout: eagle
+fields: [VX, VY, PS, PG]
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 10           # keep every n-th frame (990 frames per simulation)
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: []
+log_params: []
+max_trajectories: null    # per split (null = all), handy for quick tests
+point_features: [node_type, wall_distance]   # static geometry features after the coordinates (5 + 2)
+node_types: [0, 2, 4, 5, 6]
+wall_type: 6

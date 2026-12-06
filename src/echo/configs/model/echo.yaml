@@ -1,0 +1,8 @@
+# ECHO transformer (latent_dim and num_params are set from the autoencoder and data.params)
+embed_dim: 512
+depth: 12
+num_heads: 8
+mlp_ratio: 4.0
+axes_dim: null           # RoPE channels per axis (time, *space), must sum to embed_dim / num_heads; null = auto
+theta: 10000
+patch_size: null         # tokens per (time, *space) patch of the latent video; null = 1 per axis

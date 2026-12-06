@@ -1,0 +1,16 @@
+# 3D fields on a regular (X, Y, Z) grid: 8x space, 2x time compression.
+# channels / image_size are read from the data when left null.
+type: regular
+compressor:
+  channels: null
+  image_size: null
+  token_dim: 64
+  init_dim: 32
+  max_dim: 512
+  layers: [compress_space, residual, residual, compress_space, residual, residual,
+           compress_space, residual, residual, compress_time]
+  input_conv_kernel_size: 3
+  output_conv_kernel_size: 3
+  residual_conv_kernel_size: 3
+  num_groups: 16
+  pad_mode: constant        # "circular" for periodic domains (e.g. MHD_64)

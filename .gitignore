@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# runs, logs and local material
+runs/
+outputs/
+wandb/
+slurm_logs/
+*.out
+*.err
+research/
+._*

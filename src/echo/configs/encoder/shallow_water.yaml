@@ -1,0 +1,11 @@
+# Irregular encoder on the sphere: the points (xyz) go onto a 64 x 128 latitude-longitude grid.
+#   echo-train-encoder data=shallow_water encoder=shallow_water
+defaults:
+  - irregular
+  - _self_
+
+grid:
+  grid_type: spherical
+  size: [64, 128]           # (latitude, longitude)
+compressor:
+  pad_mode: constant        # the poles are not periodic (longitude is handled by the spherical grid)

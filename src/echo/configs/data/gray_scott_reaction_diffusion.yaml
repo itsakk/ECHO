@@ -1,0 +1,12 @@
+# The Well: gray_scott_reaction_diffusion, 128 x 128, 2 channels, periodic
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: gray_scott_reaction_diffusion
+num_frames: 40            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+space_stride: 1           # keep every n-th grid point
+time_range: [0, 200]      # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: [F, k]            # scalar parameters used as conditioning (null = none)
+log_params: []            # parameters conditioned on their log10
+max_trajectories: null    # per file (null = all), handy for quick tests

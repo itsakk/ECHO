@@ -1,0 +1,18 @@
+# MeshGraphNets cylinder_flow (https://arxiv.org/abs/2010.03409): 2D mesh of 1.7k-2.1k nodes per trajectory,
+# 60 saved frames, velocity (2) + pressure (1). Train with encoder=cylinder_flow.
+root: ${oc.env:ECHO_DATA_ROOT,null}  # folder holding the datasets
+name: cylinder_flow
+format: mesh              # <name>/data/{train,valid,test}/*.h5, one group per trajectory (MeshDataset)
+fields: [velocity, pressure]
+num_frames: 20            # physical frames per window
+window_stride: 1          # frames between the starts of training windows
+time_stride: 1            # keep every n-th frame
+time_range: null          # [start, stop) frames kept from each trajectory (null = all)
+normalize: true           # z-score with <root>/<name>/stats.yaml
+params: []                # no scalar parameters
+log_params: []
+max_trajectories: null    # per file (null = all), handy for quick tests
+point_features: [node_type, wall_distance]   # static geometry features after the coordinates (4 + 2),
+                          # so the decoder knows where the no-slip walls are
+node_types: [0, 4, 5, 6]  # MeshGraphNets: fluid, inflow, outflow, wall
+wall_type: 6
